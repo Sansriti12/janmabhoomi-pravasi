@@ -1,0 +1,29 @@
+{
+  "name": "Janmabhoomi Digital Newspaper",
+  "short_name": "Janmabhoomi",
+  "icons": [
+    {
+      "src": "/assets/logos/janmabhoomi-circle-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "theme_color": "#174F73",
+  "background_color": "#FAF8F3",
+  "display": "standalone"
+}

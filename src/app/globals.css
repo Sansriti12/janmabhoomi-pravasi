@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official Janmabhoomi Group & Pravasi Brand Palette */
+  --color-brand-blue: #016BB7;
+  --color-brand-blue-dark: #015a99;
+  --color-brand-blue-navy: #0B3558;
+  --color-brand-blue-light: #F0F6FA;
+  --color-brand-blue-border: #C5DDF0;
+  --color-brand-blue-subtle: #E3F0FA;
+  --color-brand-blue-accent: #016BB7;
+
+  --color-brand-charcoal: #1F2937;
+  --color-brand-red: #B83232;
+
+  --font-sans: "Inter", "Noto Sans Gujarati", ui-sans-serif, system-ui, sans-serif;
+  --font-gujarati: "Noto Sans Gujarati", "Inter", sans-serif;
+
+  /* Modern Big PC & 4K Display Breakpoints */
+  --breakpoint-3xl: 120rem; /* 1920px */
+  --breakpoint-4xl: 160rem; /* 2560px */
+}
+
+@layer base {
+  :root {
+    --background: #FAF8F3;
+    --foreground: #1F2937;
+    --primary: #B83232;
+    --brand-blue: #016BB7;
+    --primary-dark: #992626;
+    --reader-font-scale: 1;
+  }
+
+  /* Warm Sepia Reading Theme */
+  html[data-reader-theme="sepia"] {
+    --background: #F4ECD8;
+    --surface: #FAF4E6;
+    --surface-subtle: #EDE2C9;
+    --foreground: #2C2217;
+    --foreground-muted: #5C4B37;
+    --border-subtle: rgba(139, 108, 66, 0.28);
+  }
+
+  /* Low-Glare High-Contrast Dark Reading Theme */
+  html[data-reader-theme="dark"] {
+    --background: #0F141B;
+    --surface: #171F2A;
+    --surface-subtle: #1F2937;
+    --foreground: #E8EDF4;
+    --foreground-muted: #9BA8B9;
+    --border-subtle: rgba(148, 163, 184, 0.2);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Dynamic Typography Scaling controlled by A- / A / A+ Reader Comfort Toolbar */
+  .reader-scalable,
+  .reader-scalable p,
+  .reader-scalable .reader-text {
+    font-size: calc(1.125rem * var(--reader-font-scale, 1)) !important;
+    line-height: calc(1.8 * var(--reader-font-scale, 1)) !important;
+  }
+
+  /* Theme-aware overrides for cards and sections */
+  html[data-reader-theme="sepia"] body,
+  html[data-reader-theme="sepia"] main {
+    background-color: #F4ECD8 !important;
+    color: #2C2217 !important;
+  }
+
+  html[data-reader-theme="sepia"] .bg-white {
+    background-color: #FAF4E6 !important;
+  }
+
+  html[data-reader-theme="sepia"] .bg-\[\#FAF8F3\],
+  html[data-reader-theme="sepia"] .bg-slate-50 {
+    background-color: #EFE5CE !important;
+  }
+
+  html[data-reader-theme="dark"] body,
+  html[data-reader-theme="dark"] main {
+    background-color: #0F141B !important;
+    color: #E8EDF4 !important;
+  }
+
+  html[data-reader-theme="dark"] header .bg-white,
+  html[data-reader-theme="dark"] main .bg-white {
+    background-color: #171F2A !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+
+  html[data-reader-theme="dark"] main .bg-\[\#FAF8F3\],
+  html[data-reader-theme="dark"] main .bg-slate-50,
+  html[data-reader-theme="dark"] main .bg-\[\#F0F6FA\],
+  html[data-reader-theme="dark"] main .bg-blue-50\/60,
+  html[data-reader-theme="dark"] main .bg-amber-50\/50 {
+    background-color: #1F2A38 !important;
+  }
+
+  html[data-reader-theme="dark"] header .text-\[\#1F2937\],
+  html[data-reader-theme="dark"] main .text-\[\#1F2937\],
+  html[data-reader-theme="dark"] main .text-\[\#292725\],
+  html[data-reader-theme="dark"] main .text-slate-900,
+  html[data-reader-theme="dark"] main .text-slate-800,
+  html[data-reader-theme="dark"] main .text-brand-dark {
+    color: #E8EDF4 !important;
+  }
+
+  html[data-reader-theme="dark"] main .text-slate-700,
+  html[data-reader-theme="dark"] main .text-slate-600,
+  html[data-reader-theme="dark"] main .text-slate-500,
+  html[data-reader-theme="dark"] main .text-gray-600,
+  html[data-reader-theme="dark"] main .text-gray-700,
+  html[data-reader-theme="dark"] main .text-gray-800,
+  html[data-reader-theme="dark"] main .text-\[\#1F2937\]\/75,
+  html[data-reader-theme="dark"] main .text-\[\#1F2937\]\/70 {
+    color: #A8B5C7 !important;
+  }
+
+  html[data-reader-theme="dark"] main input,
+  html[data-reader-theme="dark"] main select,
+  html[data-reader-theme="dark"] main textarea {
+    background-color: #0F141B !important;
+    color: #E8EDF4 !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+  }
+
+  /* Dark theme overrides for specific cards */
+  html[data-reader-theme="dark"] .bg-red-50\/60 {
+    background-color: #1E1719 !important;
+    border-color: rgba(184, 50, 50, 0.4) !important;
+  }
+  html[data-reader-theme="dark"] .bg-red-50\/60 h4 {
+    color: #FCA5A5 !important;
+  }
+  html[data-reader-theme="dark"] .bg-red-50\/60 p {
+    color: #D1D5DB !important;
+  }
+
+  html[data-reader-theme="dark"] .bg-amber-50 {
+    background-color: #1B222C !important;
+    border-color: rgba(245, 158, 11, 0.4) !important;
+  }
+  html[data-reader-theme="dark"] .bg-amber-50 p {
+    color: #FBBF24 !important;
+  }
+  html[data-reader-theme="dark"] .bg-amber-50 span {
+    color: #FDE68A !important;
+  }
+
+  /* Ensure official brand emblem is clear in dark mode */
+  html[data-reader-theme="dark"] .dark-logo-badge {
+    background-color: #FFFFFF !important;
+    padding: 3px 8px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+  }
+
+  /* Dark mode overrides for Quick Search Modal */
+  html[data-reader-theme="dark"] .quick-search-modal {
+    background-color: #171F2A !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+  }
+  html[data-reader-theme="dark"] .quick-search-modal h4 {
+    color: #F1F5F9 !important;
+  }
+  html[data-reader-theme="dark"] .quick-search-modal p {
+    color: #94A3B8 !important;
+  }
+  html[data-reader-theme="dark"] .quick-search-modal input {
+    color: #F1F5F9 !important;
+  }
+  html[data-reader-theme="dark"] .quick-search-modal .bg-slate-50,
+  html[data-reader-theme="dark"] .quick-search-modal .bg-slate-50\/70 {
+    background-color: #131B24 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+  html[data-reader-theme="dark"] .quick-search-modal .bg-white {
+    background-color: #171F2A !important;
+  }
+
+  /* Dark mode overrides for Madhuvan Purti callout */
+  html[data-reader-theme="dark"] .dark-purti-callout {
+    background-color: #1A212D !important;
+    border-color: rgba(245, 158, 11, 0.35) !important;
+  }
+  html[data-reader-theme="dark"] .dark-purti-heading {
+    color: #FDE68A !important;
+  }
+  html[data-reader-theme="dark"] .dark-purti-subtext {
+    color: #D1D5DB !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 38s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none !important;
+  }
+}
+
+/* Scrollbar styling for horizontal carousels */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Consistent Editorial Container across Standard & Modern Wide Desktops (Matches Janmabhoomi) */
+.container-wide {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 1280px;
+}
+
+@media (min-width: 640px) {
+  .container-wide {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-wide {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Broadsheet E-Paper Reader Container */
+.container-reader {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  max-width: 1380px;
+}
+
+@media (min-width: 640px) {
+  .container-reader {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-reader {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
